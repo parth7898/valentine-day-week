@@ -1,20 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ============================================
-    // CONFIGURATION (Production Ready)
+    // CONFIGURATION (Production & Test Mode)
     // ============================================
-    // To test a specific day locally, set useManualDate to true.
-    // For Production (Vercel), always keep useManualDate = false.
-    const useManualDate = false;
-    const manualDate = '2026-02-07';
+    // 🚀 PRODUCTION: Always set useManualTestDate to false before deploying to Vercel
+    const useManualTestDate = false;           // Set to false to use your system's real date
+    const manualTestDate = '2026-02-08';
 
-    // Date Logic Initialization (Uses Client-Side Browser Time/Timezone)
-    const dateSource = useManualDate ? new Date(manualDate) : new Date();
+    // Date Initialization (Safe for Vercel Client-Side Logic)
+    const dateSource = useManualTestDate ? new Date(manualTestDate) : new Date();
+
+    // Debugging: Extraction of Day and Month
     const currentDay = dateSource.getDate();
-    const currentMonth = dateSource.getMonth() + 1; // Jan is 0
+    const currentMonth = dateSource.getMonth() + 1; // getMonth() is 0-indexed (Jan=0, Feb=1)
 
-    // Note: 'new Date()' uses the user's local device time. 
-    // This ensures the logic works correctly across different timezones globally on Vercel.
+    console.log("--- DATE DEBUGGER ---");
+    console.log("Full Date Object:", dateSource.toString());
+    console.log("Extracted Day:", currentDay);
+    console.log("Extracted Month:", currentMonth);
+    console.log("---------------------");
 
     // ============================================
     // DATA MAPPING
@@ -32,49 +36,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const shayaris = {
         future: [
-            "Sabra ka phal meetha hota hai 💕<br>Apna din bhi jaldi aayega ❤️",
-            "Har din mohabbat ka hota hai,<br>bas tareekh badalne do ✨",
+            "Sabra ka phal meetha hota hai 💕<br>Apna din bhi jaldi aayega ✨",
+            "Har din mohabbat ka hota hai,<br>bas tareekh badalne do ❤️",
             "Thoda intezaar aur sahi,<br>pyaar ka jashn poora hoga 💖",
             "Dil tham ke baithiye,<br>ye pal bhi aayega! 🌹"
-        ],
-        past: [
-            "Ye din toh guzar gaya...<br>Par yaadein hamesha rahengi! 💭",
-            "Pyaar har din naya hota hai,<br>Aaj ke din ko jiyo! ✨",
-            "Kal ki baat purani,<br>aaj likho nayi kahani! 💖"
         ]
     };
 
     // ============================================
-    // CORE LOGIC (TEMPORARILY DISABLED DATE CHECK)
+    // CORE HUB LOGIC
     // ============================================
     function updateHubState() {
         valentineWeek.forEach(item => {
             const card = document.getElementById(item.id);
             if (!card) return;
 
-            // Clean Slate
+            // 1. Reset card state (Clean Slate)
             card.className = 'day-card';
             const newCard = card.cloneNode(true);
             card.parentNode.replaceChild(newCard, card);
 
             const badge = newCard.querySelector('.day-status');
 
-            /* 
-            // DATE LOGIC (SAVED FOR LATER)
-            const isPast = (currentMonth > item.month) || (currentMonth === item.month && currentDay > item.day);
+            // 2. Date Comparison
             const isToday = (currentMonth === item.month && currentDay === item.day);
-            */
+            const isPast = (currentMonth > item.month) || (currentMonth === item.month && currentDay > item.day);
 
-            // ALWAYS ACTIVE FOR NOW (Demo Mode)
-            newCard.classList.add('active-day');
-            newCard.setAttribute('href', item.link);
-
-            if (currentMonth === item.month && currentDay === item.day) {
+            // 3. Apply State & Logic
+            if (isToday) {
+                // TODAY: Enabled, Pulse Effect, Direct Link
+                newCard.classList.add('active-day');
+                newCard.setAttribute('href', item.link);
                 badge.textContent = "TODAY";
                 badge.className = "day-status badge bg-danger";
-            } else {
-                badge.textContent = "View Template";
+            }
+            else if (isPast) {
+                // PAST: Enabled, Static Style, Direct Link
+                newCard.classList.add('past-day');
+                newCard.setAttribute('href', item.link);
+                badge.textContent = "Celebrated";
                 badge.className = "day-status badge bg-secondary";
+            }
+            else {
+                // FUTURE: Disabled, Locked Icon, Popup Listener
+                newCard.classList.add('locked-day');
+                newCard.removeAttribute('href');
+                badge.textContent = "Upcoming";
+                badge.className = "day-status badge bg-dark";
+
+                // Add Lock Visual
+                const lock = document.createElement('i');
+                lock.className = 'fas fa-lock lock-icon';
+                newCard.appendChild(lock);
+
+                // Add Popup Click Handler
+                newCard.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPopup('future');
+                });
             }
         });
     }
