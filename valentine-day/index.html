@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💖</title>
+    <script src="../config.js"></script>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Animated Hearts Background -->
+    <div class="hearts-bg">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container d-flex flex-column justify-content-center align-items-center min-vh-100">
+
+        <div class="content-wrapper text-center">
+            <!-- Hero Text -->
+            <div class="hero-section mb-5">
+                <h1 class="hero-title animate-pop-in">Happy Valentine's Day, <span class="recipient-name"></span>!</h1>
+                <p class="hero-subtitle animate-slide-up">To my favorite person in the world...</p>
+            </div>
+
+            <!-- Valentine Card -->
+            <div id="proposal-card" class="card valentine-card border-0 shadow-lg animate-fade-in-up">
+                <div class="card-body p-5">
+                    <div class="heart-icon-wrapper mb-4">
+                        <i class="fas fa-heart heartbeat"></i>
+                    </div>
+                    <h2 class="card-title fw-bold mb-3">Will You Be My Valentine?</h2>
+                    <p class="card-text mb-5 text-muted">
+                        Life is better with you by my side. Let's make more memories together.
+                    </p>
+
+                    <div class="action-buttons d-flex justify-content-center gap-3 flex-wrap position-relative">
+                        <button id="btn-yes" class="btn btn-yes btn-lg rounded-pill px-5 shadow-sm">
+                            <i class="fas fa-check me-2"></i>YES!
+                        </button>
+                        <button id="btn-no" class="btn btn-no btn-lg rounded-pill px-5 shadow-sm">
+                            <i class="fas fa-times me-2"></i>Maybe later
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Love Section -->
+        <div id="love-section" class="container d-none text-center">
+            <h2 class="hero-title mb-5 animate-pop-in">Yay! Pure Love Vibes! 💖</h2>
+            <div class="row g-4 justify-content-center">
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card love-card border-0 shadow-sm animate-card delay-1">
+                        <div class="card-body text-center">
+                            <i class="fas fa-sun text-warning fa-3x mb-3"></i>
+                            <h5 class="card-text fst-italic">"Tum se hi din hota hai 🌸"</h5>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card love-card border-0 shadow-sm animate-card delay-2">
+                        <div class="card-body text-center">
+                            <i class="fas fa-infinity text-primary fa-3x mb-3"></i>
+                            <h5 class="card-text fst-italic">"Tera ban jaunga ❤️"</h5>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card love-card border-0 shadow-sm animate-card delay-3">
+                        <div class="card-body text-center">
+                            <i class="fas fa-link text-success fa-3x mb-3"></i>
+                            <h5 class="card-text fst-italic">"Raabta likha hai tujhse ✨"</h5>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card love-card border-0 shadow-sm animate-card delay-4">
+                        <div class="card-body text-center">
+                            <i class="fas fa-heart text-danger fa-3x mb-3"></i>
+                            <h5 class="card-text fst-italic">"Tum jo aaye zindagi mein 💕"</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <button onclick="location.reload()" class="btn btn-outline-light rounded-pill px-4">
+                    <i class="fas fa-redo me-2"></i>Replay Moments
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <!-- <footer class="text-center text-white pb-3 fixed-bottom animate-fade-in">
+        <small>Made with <i class="fas fa-heart text-danger"></i> for <span class="recipient-name"></span></small>
+    </footer> -->
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

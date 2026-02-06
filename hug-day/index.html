@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Hug Day 🤗</title>
+    <script src="../config.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="warm-bg">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+    </div>
+
+    <div
+        class="container d-flex flex-column align-items-center justify-content-center min-vh-100 text-center relative z-10">
+
+        <div class="hug-card animate-pulse">
+            <h1 class="hug-title">Happy Hug Day, <span class="recipient-name"></span>!</h1>
+
+            <div class="emoji-container">
+                <span class="emoji-hug">🤗</span>
+            </div>
+
+            <p class="hug-msg my-4">
+                "Sometimes a hug is all you need to make everything better.<br>
+                Ek hug sab kuch keh jaata hai 🤗❤️"
+            </p>
+
+            <button class="btn btn-orange" id="btn-send-hug">Send a Virtual Hug 📨</button>
+            <div id="hug-sent" class="mt-4 hidden hug-sent-msg">
+                HUG DELIVERED! ❤️🤗
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav-back">
+        <a href="../index.html" class="text-white text-decoration-none"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="script.js"></script>
+</body>
+
+</html>

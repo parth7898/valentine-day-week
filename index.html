@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Week Love Portal 💖</title>
+    <script src="config.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="hub-styles.css">
+</head>
+
+<body>
+
+    <div class="hub-container">
+        <div class="text-center">
+            <h1 class="hub-title">Valentine's Week for <span class="recipient-name"></span> 💖</h1>
+            <p class="lead mb-5" style="color: #555;">Choose a special day to celebrate...</p>
+        </div>
+
+        <div class="day-grid">
+            <a href="rose-day/index.html" class="day-card" id="card-rose">
+                <span class="day-icon">🌹</span>
+                <div class="day-title">Rose Day</div>
+                <div class="day-date">Feb 7</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+
+            <a href="propose-day/index.html" class="day-card" id="card-propose">
+                <span class="day-icon">💍</span>
+                <div class="day-title">Propose Day</div>
+                <div class="day-date">Feb 8</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+
+            <a href="chocolate-day/index.html" class="day-card" id="card-chocolate">
+                <span class="day-icon">🍫</span>
+                <div class="day-title">Chocolate Day</div>
+                <div class="day-date">Feb 9</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+
+            <a href="teddy-day/index.html" class="day-card" id="card-teddy">
+                <span class="day-icon">🧸</span>
+                <div class="day-title">Teddy Day</div>
+                <div class="day-date">Feb 10</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+
+            <a href="promise-day/index.html" class="day-card" id="card-promise">
+                <span class="day-icon">🤞</span>
+                <div class="day-title">Promise Day</div>
+                <div class="day-date">Feb 11</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+
+            <a href="hug-day/index.html" class="day-card" id="card-hug">
+                <span class="day-icon">🤗</span>
+                <div class="day-title">Hug Day</div>
+                <div class="day-date">Feb 12</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+
+            <a href="kiss-day/index.html" class="day-card" id="card-kiss">
+                <span class="day-icon">✨</span>
+                <div class="day-title">Kiss Day</div>
+                <div class="day-date">Feb 13</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+
+            <a href="valentine-day/index.html" class="day-card" id="card-valentine">
+                <span class="day-icon">❤️</span>
+                <div class="day-title">Valentine's Day</div>
+                <div class="day-date">Feb 14</div>
+                <span class="day-status badge bg-secondary">Upcoming</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Locked Modal -->
+    <div id="locked-modal" class="custom-modal-overlay">
+        <div class="custom-modal">
+            <div class="modal-icon">
+                <i class="fas fa-heart-crack"></i>
+            </div>
+            <h3 class="mb-3" style="color: var(--primary-color);">Love Always ✨</h3>
+            <p class="modal-text">
+                <!-- Text injected via JS -->
+            </p>
+            <button class="modal-btn">Okay, I'll Wait 😇</button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="hub-footer">
+        <p>© Crafted with ❤️ by Parth — Sirf aapke liye</p>
+    </footer>
+
+    <!-- Date Logic Script -->
+    <script src="hub-script.js"></script>
+</body>
+
+</html>

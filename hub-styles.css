@@ -1,0 +1,314 @@
+/* Hub Styles */
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff8fa3;
+    --locked-gray: #e0e0e0;
+    --text-color: #333;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hub-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hub-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5rem;
+    color: #d63384;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    animation: fadeInDown 1s ease-out;
+}
+
+.day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+/* Card Styles */
+.day-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    color: var(--text-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.day-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.day-title {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #d63384;
+}
+
+.day-date {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* States */
+.day-card.active-day {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+    transform: scale(1.05);
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.day-card.active-day .day-icon {
+    animation: heartbeat 1.5s infinite;
+}
+
+.day-card.locked-day {
+    background: rgba(230, 230, 230, 0.8);
+    opacity: 0.8;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+}
+
+.day-card.locked-day .lock-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: #888;
+    opacity: 0.7;
+    z-index: 5;
+}
+
+.day-card:hover:not(.locked-day) {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+}
+
+/* Modal/Popup Styles */
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: none;
+    /* JS will toggle flex */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.custom-modal {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 25px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 3px solid var(--secondary-color);
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.modal-text {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.modal-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.modal-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Floating Hearts BG */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.3);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.15);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Footer Style */
+.hub-footer {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    color: #888;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.hub-footer p {
+    background: rgba(255, 255, 255, 0.4);
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.hub-footer p:hover {
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.2);
+    transform: translateY(-2px);
+}
+
+.hub-footer p::after {
+    content: ' 💕';
+    animation: heartPulse 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes heartPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+        text-shadow: 0 0 5px rgba(255, 77, 109, 0.5);
+    }
+}
+
+/* Show Modal Class */
+.custom-modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.custom-modal-overlay.show .custom-modal {
+    transform: scale(1);
+}

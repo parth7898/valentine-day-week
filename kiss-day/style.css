@@ -1,0 +1,110 @@
+/* Kiss Day Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #560a1d;
+    background: radial-gradient(circle, #8a1c36, #560a1d);
+    color: white;
+    overflow: hidden;
+}
+
+.kisses-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.kiss-card {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 3rem;
+    border-radius: 50% 50% 50% 0;
+    /* Lip-ish shape? No, just quirky */
+    border-radius: 30px;
+    border: 2px solid #ff4d6d;
+    box-shadow: 0 0 40px rgba(255, 77, 109, 0.3);
+    max-width: 500px;
+    width: 90%;
+}
+
+.kiss-title {
+    font-family: 'Parisienne', cursive;
+    color: #ff4d6d;
+    font-size: 4rem;
+    text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+}
+
+.lip-icon {
+    font-size: 6rem;
+    animation: pout 3s infinite;
+}
+
+@keyframes pout {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.kiss-msg {
+    font-size: 1.2rem;
+    color: #ffccd5;
+}
+
+.btn-kiss {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+    transition: all 0.3s;
+}
+
+.btn-kiss:hover {
+    background: #d90429;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.8);
+    color: white;
+}
+
+.flying-kiss {
+    position: absolute;
+    font-size: 2rem;
+    animation: flyUp 2s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.2);
+    }
+
+    100% {
+        transform: translateY(-200px) scale(1);
+        opacity: 0;
+    }
+}
+
+.nav-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}

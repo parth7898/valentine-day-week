@@ -1,0 +1,214 @@
+/* Hug Day Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comfortaa', cursive;
+    background: #ff9966;
+    background: linear-gradient(to right, #ff5e62, #ff9966);
+    color: white;
+    overflow: hidden;
+}
+
+.warm-bg .circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: floatCircles 10s infinite ease-in-out;
+}
+
+.c1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    left: -50px;
+}
+
+.c2 {
+    width: 500px;
+    height: 500px;
+    bottom: -100px;
+    right: -100px;
+    animation-duration: 15s;
+}
+
+.c3 {
+    width: 100px;
+    height: 100px;
+    top: 50%;
+    left: 20%;
+    animation-duration: 8s;
+}
+
+@keyframes floatCircles {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(20px, 20px);
+    }
+}
+
+.hug-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.hug-title {
+    font-weight: 700;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.hug-msg {
+    font-size: 1.3rem;
+    line-height: 1.6;
+}
+
+.emoji-container {
+    font-size: 8rem;
+    animation: squeeze 2s infinite ease-in-out;
+}
+
+@keyframes squeeze {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.btn-orange {
+    background: white;
+    color: #ff5e62;
+    font-weight: bold;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.btn-orange:hover {
+    background: #ffecec;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    color: #ff5e62;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.pulse-vibrate {
+    animation: pulse-vibrate 2s infinite;
+}
+
+@keyframes pulse-vibrate {
+    0% {
+        transform: scale(1);
+    }
+
+    10% {
+        transform: scale(1.05) rotate(2deg);
+    }
+
+    20% {
+        transform: scale(1.05) rotate(-2deg);
+    }
+
+    30% {
+        transform: scale(1.05) rotate(2deg);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+.warm-glow-active {
+    animation: warm-glow-bg 3s ease;
+}
+
+@keyframes warm-glow-bg {
+
+    0%,
+    100% {
+        background: linear-gradient(to right, #ff5e62, #ff9966);
+    }
+
+    50% {
+        background: radial-gradient(circle, #ff9966, #ff5e62);
+        box-shadow: inset 0 0 100px rgba(255, 255, 255, 0.4);
+    }
+}
+
+@keyframes hug-zoom {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    z-index: 1000;
+    pointer-events: none;
+    animation: heartFloat linear forwards;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-20vh) scale(1.2);
+    }
+
+    100% {
+        transform: translateY(-120vh) scale(1);
+        opacity: 0;
+    }
+}
+
+.hug-sent-msg {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.fade-in {
+    opacity: 1;
+    transition: opacity 0.5s;
+}
+
+.nav-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}

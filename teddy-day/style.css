@@ -1,0 +1,202 @@
+/* Teddy Day Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    background: #fdfbf7;
+    /* Creamy white */
+    overflow: hidden;
+}
+
+.clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#89f7fe, #66a6ff);
+    opacity: 0.3;
+    z-index: 0;
+}
+
+.teddy-card {
+    background: white;
+    padding: 3rem;
+    border-radius: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    width: 90%;
+    border: 8px solid #f8c291;
+    z-index: 10;
+    transition: transform 0.3s;
+}
+
+.teddy-title {
+    font-family: 'Fredoka One', cursive;
+    color: #e58e26;
+    font-size: 2.8rem;
+}
+
+.teddy-msg {
+    color: #6a89cc;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.btn-hug {
+    background: #ff6b81;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 30px;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+    transition: all 0.2s;
+}
+
+.btn-hug:active {
+    transform: scale(0.95);
+}
+
+/* Perfect CSS Bear */
+.teddy-illustration {
+    position: relative;
+    height: 150px;
+    width: 150px;
+    margin: 0 auto;
+}
+
+.bear-head {
+    position: relative;
+    width: 120px;
+    height: 110px;
+    background: #d3a97d;
+    /* brown */
+    border-radius: 50% 50% 45% 45%;
+    margin: 20px auto;
+    box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ear {
+    position: absolute;
+    top: -10px;
+    width: 40px;
+    height: 40px;
+    background: #d3a97d;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.ear.left {
+    left: -5px;
+}
+
+.ear.right {
+    right: -5px;
+}
+
+.face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.eye {
+    position: absolute;
+    top: 40px;
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 50%;
+    animation: blink 4s infinite;
+}
+
+.eye.left {
+    left: 30px;
+}
+
+.eye.right {
+    right: 30px;
+}
+
+@keyframes blink {
+
+    0%,
+    96%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    98% {
+        transform: scaleY(0.1);
+    }
+}
+
+.nose-area {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 40px;
+    background: #fce4ec;
+    border-radius: 50%;
+}
+
+.nose {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 10px;
+    background: #5d4037;
+    border-radius: 40%;
+}
+
+.mouth {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 10px;
+    border-bottom: 2px solid #5d4037;
+    border-radius: 0 0 10px 10px;
+}
+
+/* Hug Animation */
+.teddy-card.cheer {
+    animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+.nav-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.nav-back i {
+    color: #555;
+}
+
+/* Dark arrow on light bg */
+.nav-back a {
+    color: #555 !important;
+    font-weight: bold;
+}
